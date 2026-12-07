@@ -1,0 +1,46 @@
+@use "variables" as *;
+
+/// Target viewports at or below $max-width ("only screen").
+@mixin respond($max-width) {
+  @media only screen and (max-width: $max-width) {
+    @content;
+  }
+}
+
+/// Target viewports at or below $max-width ("screen", no "only").
+@mixin respond-screen($max-width) {
+  @media screen and (max-width: $max-width) {
+    @content;
+  }
+}
+
+@mixin card-shadow {
+  box-shadow: $shadow-card;
+}
+
+/// Shared look for the primary call-to-action buttons.
+@mixin button-base {
+  outline: 0;
+  border: 0;
+  padding: 5px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: $color-surface;
+  background-color: $color-primary;
+  border-radius: $radius-sm;
+  transition: $transition-base;
+}
+
+/// Centred section title. Optional bottom margin keeps section spacing local.
+@mixin section-heading($font-size: 35px, $margin-bottom: null) {
+  text-align: center;
+  font-size: $font-size;
+  font-weight: 700;
+
+  @if $margin-bottom != null {
+    margin-bottom: $margin-bottom;
+  }
+
+  color: $color-heading;
+}
