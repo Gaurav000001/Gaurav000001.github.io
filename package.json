@@ -1,0 +1,20 @@
+{
+  "name": "gaurav-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Gaurav Ganguly",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js && npm run build:html",
+    "build:css": "sass styles/index.scss styles/index.css --source-map",
+    "build:js": "node scripts/build-js.js",
+    "build:html": "node scripts/build.js",
+    "watch:css": "sass --watch styles/index.scss:styles/index.css --source-map",
+    "watch:js": "node scripts/build-js.js --watch",
+    "watch:html": "node --watch scripts/build.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "sass": "^1.75.0"
+  }
+}

@@ -1,0 +1,75 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+#navbar {
+  padding: 0 50px 0 50px;
+  width: calc(100% - 0px);
+  background-color: $color-navbar-bg;
+
+  #saurav-logo-div {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+
+    #saurav-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    #saurav-logo {
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none;
+      color: $color-primary;
+    }
+  }
+
+  .nav-link {
+    transition: $transition-base;
+    color: $color-heading-muted;
+    font-family: $font-primary;
+
+    &:after {
+      bottom: 0;
+      content: "";
+      display: block;
+      height: 2px;
+      left: 50%;
+      position: relative;
+      background: $color-primary;
+      transition: width 0.3s ease 0s, left 0.3s ease 0s;
+      width: 0;
+    }
+
+    &:hover:after {
+      width: 100%;
+      left: 0;
+    }
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  .resume-button {
+    @include button-base;
+    width: 120px;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+@include respond($breakpoint-tablet) {
+  #navbar {
+    padding: 10px 20px 0 20px;
+  }
+}
+
+@include respond($breakpoint-mobile) {
+  #navbar {
+    padding: 0 10px;
+  }
+}

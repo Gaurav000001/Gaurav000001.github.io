@@ -1,0 +1,48 @@
+// ---------------------------------------------------------------------------
+// Design tokens
+//
+// Change brand colours, typography, spacing and breakpoints here first. Most
+// visual refreshes should not require touching component partials.
+// ---------------------------------------------------------------------------
+
+// Brand
+$color-primary: #ff014f;
+$color-heading: #4a0651;
+$color-heading-muted: #4a0651d4;
+$color-text-strong: #173b6c;
+$color-project-accent: #f71458db;
+
+// Surfaces
+$color-page-bg: #ecf0f3;
+$color-navbar-bg: #dfe9f0;
+$color-footer-bg: #dbe8f2;
+$color-card-bg: #f0f3f5;
+$color-surface: #fff;
+$color-contact-dark: #1f2e43;
+$color-contact-panel: #ffffff8f;
+
+// Typography
+$font-primary: "Rubik", monospace;
+$font-contact-heading: "Arimo", sans-serif;
+$font-contact-body: "Poppins", sans-serif;
+
+// Breakpoints
+$breakpoint-wide: 1024px;
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 480px;
+$breakpoint-contact: 800px;
+$breakpoint-contact-sm: 400px;
+
+// Shape
+$radius-xs: 4px;
+$radius-sm: 5px;
+$radius-md: 8px;
+$radius-lg: 10px;
+$radius-xl: 20px;
+
+// Effects
+$shadow-card: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
+  rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+$shadow-card-hover: 0 14px 28px rgba(0, 0, 0, 0.25),
+  0 10px 10px rgba(0, 0, 0, 0.22);
+$transition-base: all ease 0.3s;

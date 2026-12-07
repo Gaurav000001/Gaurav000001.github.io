@@ -1,0 +1,24 @@
+@use "../abstracts/variables" as *;
+
+#myBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: $color-primary;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 10;
+  transition: $transition-base;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}

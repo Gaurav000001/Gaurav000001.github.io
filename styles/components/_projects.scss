@@ -1,0 +1,222 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.projects-list {
+  padding: 80px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  .sec-heading {
+    @include section-heading(35px);
+  }
+
+  > div:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  > div:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .project-card {
+    background-color: $color-card-bg;
+    @include card-shadow;
+    display: flex;
+    flex-direction: row;
+    border-radius: $radius-lg;
+    transition: $transition-base;
+    animation: fromBottom 1s ease-out forwards;
+
+    .card-img {
+      padding: 20px;
+      width: 50%;
+      height: 400px;
+
+      .carousel-inner {
+        height: 100%;
+        border-radius: 12px;
+      }
+
+      img {
+        border-radius: 10px 0 0 10px;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .card-details {
+      width: 50%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+
+      .title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 26px;
+        font-weight: 700;
+        color: $color-primary;
+      }
+
+      .desc {
+        text-align: center;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .card-sub-details {
+        text-align: center;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        p {
+          font-size: 14px;
+          font-weight: 900;
+        }
+
+        h3 {
+          font-size: 18px;
+          font-weight: 700;
+          color: $color-project-accent;
+        }
+
+        .tech-stack {
+          text-align: center;
+
+          .icons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+
+            img {
+              width: 40px;
+              height: 40px;
+              padding: 0 5px;
+              margin-right: 15px;
+              background-color: $color-surface;
+              border-radius: $radius-md;
+              @include card-shadow;
+              cursor: pointer;
+            }
+          }
+        }
+      }
+
+      .link-buttons {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 30px;
+
+        button {
+          @include button-base;
+        }
+
+        .view-project-btn:hover {
+          transform: scale(1.05);
+        }
+
+        .gitHub-btn:hover {
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+
+  .project-card:hover {
+    box-shadow: $shadow-card-hover;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fromBottom {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Stack the image and details on narrower desktop screens.
+@include respond($breakpoint-wide) {
+  .project-card {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@include respond($breakpoint-tablet) {
+  .projects-list {
+    padding: 20px 20px;
+    gap: 20px;
+
+    .project-card {
+      flex-direction: column;
+
+      .card-img {
+        width: 100%;
+
+        img {
+          border-radius: 10px 10px 0 0;
+        }
+      }
+
+      .card-details {
+        width: 100%;
+
+        p {
+          font-size: 12px;
+        }
+
+        h3 {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+@include respond($breakpoint-mobile) {
+  .projects-list {
+    padding: 20px 20px;
+    gap: 20px;
+
+    .sec-heading {
+      font-size: 28px;
+    }
+
+    .project-card {
+      flex-direction: column;
+
+      .card-img {
+        width: 100%;
+        height: 250px;
+
+        img {
+          border-radius: 10px 10px 0 0;
+        }
+      }
+
+      .card-details {
+        width: 100%;
+
+        p {
+          font-size: 12px;
+        }
+
+        h3 {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+@use "../abstracts/variables" as *;
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background-color: $color-page-bg;
+  font-family: $font-primary;
+}
+
+// Small text utilities used by the hero and about copy. Keeping these as
+// classes (instead of inline styles) means a redesign can restyle them once.
+.text-accent {
+  color: $color-primary;
+}
+
+.text-strong {
+  font-weight: 600;
+  color: $color-text-strong;
+}
+
+.sec-heading__decor {
+  color: $color-heading;
+  text-decoration: line-through;
+}

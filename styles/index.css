@@ -4,7 +4,21 @@ body {
   overflow-x: hidden;
   box-sizing: border-box;
   background-color: #ecf0f3;
-  font-family: "Rubik", "monospac";
+  font-family: "Rubik", monospace;
+}
+
+.text-accent {
+  color: #ff014f;
+}
+
+.text-strong {
+  font-weight: 600;
+  color: #173b6c;
+}
+
+.sec-heading__decor {
+  color: #4a0651;
+  text-decoration: line-through;
 }
 
 #navbar {
@@ -31,10 +45,9 @@ body {
 #navbar .nav-link {
   transition: all ease 0.3s;
   color: rgba(74, 6, 81, 0.831372549);
-  font-family: "Rubik", "monospac";
+  font-family: "Rubik", monospace;
 }
 #navbar .nav-link:after {
-  background: none repeat scroll 0 0 transparent;
   bottom: 0;
   content: "";
   display: block;
@@ -51,20 +64,19 @@ body {
 }
 #navbar .nav-link:hover {
   color: #ff014f;
-  text-underline-offset: 2px #ff014f;
 }
 #navbar .resume-button {
   outline: 0;
   border: 0;
-  width: 120px;
   padding: 5px 20px;
   cursor: pointer;
   font-size: 16px;
   font-weight: 600;
-  color: white;
+  color: #fff;
   background-color: #ff014f;
   border-radius: 5px;
   transition: all ease 0.3s;
+  width: 120px;
 }
 #navbar .resume-button:hover {
   transform: scale(1.05);
@@ -140,10 +152,12 @@ body {
   text-decoration: none;
   color: black;
 }
-.hero-banner .content .text-content .links-div .socials-div, .hero-banner .content .text-content .links-div .skils-div {
+.hero-banner .content .text-content .links-div .socials-div,
+.hero-banner .content .text-content .links-div .skils-div {
   text-align: center;
 }
-.hero-banner .content .text-content .links-div .socials-div i, .hero-banner .content .text-content .links-div .skils-div i {
+.hero-banner .content .text-content .links-div .socials-div i,
+.hero-banner .content .text-content .links-div .skils-div i {
   padding: 30px 20px;
   margin-top: 20px;
   margin-right: 20px;
@@ -153,7 +167,8 @@ body {
   cursor: pointer;
   transition: all ease 0.3s;
 }
-.hero-banner .content .text-content .links-div .socials-div i:hover, .hero-banner .content .text-content .links-div .skils-div i:hover {
+.hero-banner .content .text-content .links-div .socials-div i:hover,
+.hero-banner .content .text-content .links-div .skils-div i:hover {
   transform: translate(0, -5px);
   background-color: #ff014f;
 }
@@ -161,7 +176,7 @@ body {
 @keyframes fromLeft {
   0% {
     transform: translateX(-100%);
-    opacity: 0; /* Fade in effect */
+    opacity: 0;
   }
   100% {
     transform: translateX(0);
@@ -171,7 +186,7 @@ body {
 @keyframes fromRight {
   0% {
     transform: translateX(100%);
-    opacity: 0; /* Fade in effect */
+    opacity: 0;
   }
   100% {
     transform: translateX(0);
@@ -234,14 +249,14 @@ body {
 .about-div .container .image-div {
   flex-basis: 33%;
   margin: auto 0;
-  border-radius: 20px 20px 20px 20px;
+  border-radius: 20px;
   max-height: fit-content;
   box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
 }
 .about-div .container .image-div img {
   width: 100%;
   max-height: fit-content;
-  border-radius: 20px 20px 20px 20px;
+  border-radius: 20px;
 }
 .about-div .container .details-div {
   flex-basis: 60%;
@@ -325,17 +340,9 @@ body {
   }
   .about-div .container .details-div .tab-titles .tab-links {
     font-size: 16px;
-    margin-right: 10x;
-  }
-  .about-div .container .details-div .tab-titles .active-link::after {
-    width: 100%;
   }
   .about-div .container .details-div .tab-contents {
     font-size: 16px;
-    display: none;
-  }
-  .about-div .container .details-div .active-tab {
-    display: block;
   }
 }
 .technical-skills-div {
@@ -370,68 +377,20 @@ body {
 .technical-skills-div .technical-skills-list .icon-card:hover {
   transform: scale(0.85);
 }
-.technical-skills-div .technical-skills-list div:nth-child(1) {
+.technical-skills-div .technical-skills-list div:nth-child(5n+1) {
   animation-delay: 0.1s;
 }
-.technical-skills-div .technical-skills-list div:nth-child(2) {
+.technical-skills-div .technical-skills-list div:nth-child(5n+2) {
   animation-delay: 0.2s;
 }
-.technical-skills-div .technical-skills-list div:nth-child(3) {
+.technical-skills-div .technical-skills-list div:nth-child(5n+3) {
   animation-delay: 0.3s;
 }
-.technical-skills-div .technical-skills-list div:nth-child(4) {
+.technical-skills-div .technical-skills-list div:nth-child(5n+4) {
   animation-delay: 0.4s;
 }
-.technical-skills-div .technical-skills-list div:nth-child(5) {
+.technical-skills-div .technical-skills-list div:nth-child(5n) {
   animation-delay: 0.5s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(6) {
-  animation-delay: 0.1s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(7) {
-  animation-delay: 0.2s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(8) {
-  animation-delay: 0.3s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(9) {
-  animation-delay: 0.4s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(10) {
-  animation-delay: 0.5s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(11) {
-  animation-delay: 0.1s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(12) {
-  animation-delay: 0.2s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(13) {
-  animation-delay: 0.3s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(14) {
-  animation-delay: 0.4s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(15) {
-  animation-delay: 0.5s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(16) {
-  animation-delay: 0.1s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(17) {
-  animation-delay: 0.2s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(18) {
-  animation-delay: 0.3s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(19) {
-  animation-delay: 0.4s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(20) {
-  animation-delay: 0.5s;
-}
-.technical-skills-div .technical-skills-list div:nth-child(21) {
-  animation-delay: 0.1s;
 }
 .technical-skills-div .technical-skills-list img {
   width: 100%;
@@ -450,12 +409,6 @@ body {
   }
 }
 @media only screen and (max-width: 768px) {
-  .technical-skills-div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
   .technical-skills-div .technical-skills-list {
     grid-template-columns: repeat(3, 1fr);
     gap: 50px;
@@ -464,77 +417,17 @@ body {
     width: 130px;
     height: 130px;
   }
-  .technical-skills-div .technical-skills-list div:nth-child(1) {
+  .technical-skills-div .technical-skills-list div:nth-child(3n+1) {
     animation-delay: 0.1s;
   }
-  .technical-skills-div .technical-skills-list div:nth-child(2) {
+  .technical-skills-div .technical-skills-list div:nth-child(3n+2) {
     animation-delay: 0.2s;
   }
-  .technical-skills-div .technical-skills-list div:nth-child(3) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(4) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(5) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(6) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(7) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(8) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(9) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(10) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(11) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(12) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(13) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(14) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(15) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(16) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(17) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(18) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(19) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(20) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(21) {
+  .technical-skills-div .technical-skills-list div:nth-child(3n) {
     animation-delay: 0.3s;
   }
 }
 @media only screen and (max-width: 480px) {
-  .technical-skills-div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
   .technical-skills-div .sec-heading {
     font-size: 20px;
     margin-bottom: 60px;
@@ -547,53 +440,14 @@ body {
     width: 80px;
     height: 80px;
   }
-  .technical-skills-div .technical-skills-list div:nth-child(1) {
+  .technical-skills-div .technical-skills-list div:nth-child(-n+16):nth-child(3n+1) {
     animation-delay: 0.1s;
   }
-  .technical-skills-div .technical-skills-list div:nth-child(2) {
+  .technical-skills-div .technical-skills-list div:nth-child(-n+16):nth-child(3n+2) {
     animation-delay: 0.2s;
   }
-  .technical-skills-div .technical-skills-list div:nth-child(3) {
+  .technical-skills-div .technical-skills-list div:nth-child(-n+16):nth-child(3n) {
     animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(4) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(5) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(6) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(7) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(8) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(9) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(10) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(11) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(12) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(13) {
-    animation-delay: 0.1s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(14) {
-    animation-delay: 0.2s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(15) {
-    animation-delay: 0.3s;
-  }
-  .technical-skills-div .technical-skills-list div:nth-child(16) {
-    animation-delay: 0.1s;
   }
 }
 .projects-list {
@@ -628,6 +482,10 @@ body {
   width: 50%;
   height: 400px;
 }
+.projects-list .project-card .card-img .carousel-inner {
+  height: 100%;
+  border-radius: 12px;
+}
 .projects-list .project-card .card-img img {
   border-radius: 10px 0 0 10px;
   width: 100%;
@@ -659,7 +517,6 @@ body {
 }
 .projects-list .project-card .card-details .card-sub-details p {
   font-size: 14px;
-  font-weight: 400;
   font-weight: 900;
 }
 .projects-list .project-card .card-details .card-sub-details h3 {
@@ -701,7 +558,7 @@ body {
   cursor: pointer;
   font-size: 16px;
   font-weight: 600;
-  color: white;
+  color: #fff;
   background-color: #ff014f;
   border-radius: 5px;
   transition: all ease 0.3s;
@@ -756,10 +613,6 @@ body {
   .projects-list .project-card .card-details h3 {
     font-size: 16px;
   }
-  .projects-list .project-card .card-details .tech-stack i {
-    padding: 20px 10px;
-    margin-right: 5px;
-  }
 }
 @media only screen and (max-width: 480px) {
   .projects-list {
@@ -788,17 +641,13 @@ body {
   .projects-list .project-card .card-details h3 {
     font-size: 16px;
   }
-  .projects-list .project-card .card-details .tech-stack i {
-    padding: 20px 10px;
-    margin-right: 5px;
-  }
 }
 .github-div .sec-heading {
   text-align: center;
   font-size: 28px;
   font-weight: 700;
-  color: #4a0651;
   margin-bottom: 30px;
+  color: #4a0651;
 }
 .github-div .container {
   padding: 0px 50px 80px 50px;
@@ -813,6 +662,11 @@ body {
   align-items: center;
   gap: 20px;
   margin-bottom: 40px;
+}
+.github-div .container .status-div .status-div__item--column {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
 }
 .github-div .container .status-div img {
   width: 100%;
@@ -829,8 +683,8 @@ body {
   text-align: center;
   font-size: 28px;
   font-weight: 700;
-  color: #4a0651;
   margin-bottom: 40px;
+  color: #4a0651;
 }
 .github-div .container .contributions-div .calendar {
   padding: 0;
@@ -843,6 +697,7 @@ body {
   background: rgba(106, 154, 196, 0.4941176471);
   width: 100%;
   height: auto;
+  margin: auto;
 }
 
 @media screen and (max-width: 768px) {
@@ -880,7 +735,8 @@ body {
   display: flex;
   flex-wrap: wrap;
 }
-.contact-box .contact-links, .contact-box .contact-form-wrapper {
+.contact-box .contact-links,
+.contact-box .contact-form-wrapper {
   width: 50%;
   padding: 8% 5% 10% 5%;
 }
@@ -894,7 +750,8 @@ body {
   border-radius: 0 10px 10px 0;
 }
 @media only screen and (max-width: 800px) {
-  .contact-box .contact-links, .contact-box .contact-form-wrapper {
+  .contact-box .contact-links,
+  .contact-box .contact-form-wrapper {
     width: 100%;
   }
   .contact-box .contact-links {
@@ -902,12 +759,6 @@ body {
   }
   .contact-box .contact-form-wrapper {
     border-radius: 0 0 10px 10px;
-  }
-}
-@media only screen and (max-width: 400px) {
-  .contact-box .contact-box {
-    width: 95%;
-    margin: 8% 5%;
   }
 }
 .contact-box h2 {
@@ -976,7 +827,9 @@ body {
 .contact-box .form-item {
   position: relative;
 }
-.contact-box label, .contact-box input, .contact-box textarea {
+.contact-box label,
+.contact-box input,
+.contact-box textarea {
   font-family: "Poppins", sans-serif;
 }
 .contact-box label {
@@ -988,7 +841,8 @@ body {
   pointer-events: none;
   user-select: none;
 }
-.contact-box input, .contact-box textarea {
+.contact-box input,
+.contact-box textarea {
   width: 100%;
   outline: 0;
   border: 1px solid #ccc;
@@ -1083,6 +937,9 @@ body {
   text-decoration: none;
   font-weight: 600;
 }
+.footer .footer__heart {
+  color: #ff014f;
+}
 .footer .right > p {
   margin: 15px 0 10px 0;
   font-size: 1rem;
@@ -1115,16 +972,7 @@ body {
     font-weight: 400;
   }
 }
-@keyframes slideFromRight {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
 #myBtn {
-  display: none;
   position: fixed;
   bottom: 20px;
   right: 20px;

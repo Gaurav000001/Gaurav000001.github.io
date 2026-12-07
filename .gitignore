@@ -1,0 +1,6 @@
+# Dependencies
+node_modules/
+
+# Local tooling
+.DS_Store
+Thumbs.db

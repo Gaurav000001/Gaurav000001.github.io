@@ -1,0 +1,136 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.about-div {
+  padding: 0px 50px 80px 50px;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    .image-div {
+      flex-basis: 33%;
+      margin: auto 0;
+      border-radius: $radius-xl;
+      max-height: fit-content;
+      @include card-shadow;
+
+      img {
+        width: 100%;
+        max-height: fit-content;
+        border-radius: $radius-xl;
+      }
+    }
+
+    .details-div {
+      flex-basis: 60%;
+
+      .sec-heading {
+        @include section-heading(35px);
+      }
+
+      .tab-titles {
+        display: flex;
+        flex-direction: row;
+        margin: 20px 0 40px;
+
+        .tab-links {
+          margin-right: 50px;
+          font-size: 18px;
+          font-weight: 500;
+          cursor: pointer;
+          position: relative;
+
+          &:after {
+            content: "";
+            width: 0;
+            height: 3px;
+            background-color: $color-primary;
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            transition: $transition-base;
+          }
+        }
+
+        .active-link::after {
+          width: 100%;
+        }
+      }
+
+      .tab-contents {
+        display: none;
+        margin-top: -20px;
+
+        ul {
+          li {
+            list-style: circle;
+          }
+
+          span {
+            color: $color-primary;
+          }
+        }
+      }
+
+      .active-tab {
+        display: block;
+      }
+    }
+  }
+}
+
+@include respond($breakpoint-tablet) {
+  .about-div {
+    padding: 20px 40px;
+
+    .container {
+      .image-div {
+        display: none;
+      }
+
+      .details-div {
+        flex-basis: 100%;
+      }
+    }
+  }
+}
+
+@include respond($breakpoint-mobile) {
+  .about-div {
+    padding: 0px 20px;
+
+    .container {
+      .image-div {
+        display: none;
+      }
+
+      .details-div {
+        flex-basis: 100%;
+        width: calc(100% - 20px);
+
+        .sec-heading {
+          font-size: 20px;
+        }
+
+        .desc {
+          width: calc(100% - 20px);
+        }
+
+        .tab-titles {
+          display: flex;
+          font-size: 16px;
+
+          .tab-links {
+            font-size: 16px;
+          }
+        }
+
+        .tab-contents {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
