@@ -4,20 +4,22 @@ import { fileURLToPath } from "node:url";
 
 import { site } from "./data/site.js";
 import { navigation } from "./data/navigation.js";
-import { aboutTabs } from "./data/about.js";
-import { technicalSkills } from "./data/skills.js";
+import { aboutTabs, experienceRoles } from "./data/about.js";
 import { projects } from "./data/projects.js";
 import { contactLinks } from "./data/contact.js";
 import { githubContributionsUrl, githubStats } from "./data/github.js";
 
 import { sectionHeading } from "../src/components/section-heading.js";
-import { renderFooterLinks, renderNavLinks } from "../src/components/navigation.js";
+import { renderNavLinks } from "../src/components/navigation.js";
 import { renderBestSkills, renderHeroSocials } from "../src/components/socials.js";
 import { renderAboutTabPanels, renderAboutTabTitles } from "../src/components/about-tabs.js";
-import { renderSkillIcons } from "../src/components/skills.js";
 import { renderProjectCards } from "../src/components/project-card.js";
 import { renderGithubStats } from "../src/components/github-stats.js";
 import { renderContactLinks } from "../src/components/contact-links.js";
+import {
+  formatExperienceYears,
+  totalExperienceYears,
+} from "../src/lib/experience.js";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = join(projectRoot, "src");
@@ -44,16 +46,14 @@ function buildTokens() {
     title: site.title,
     brand: site.brand,
     fullName: site.fullName,
+    experienceYears: formatExperienceYears(totalExperienceYears(experienceRoles)),
     resumeUrl: site.resume.file,
     navLinks: renderNavLinks(navigation),
-    footerLinks: renderFooterLinks(navigation),
     heroSocials: renderHeroSocials(site.socials),
     bestSkillIcons: renderBestSkills(site.bestSkills),
     aboutHeading: sectionHeading("ABOUT ME"),
     aboutTabTitles: renderAboutTabTitles(aboutTabs),
     aboutTabPanels: renderAboutTabPanels(aboutTabs),
-    skillsHeading: sectionHeading("TECHNICAL SKILLS"),
-    skillIcons: renderSkillIcons(technicalSkills),
     projectsHeading: sectionHeading("PROJECTS"),
     projectCards: renderProjectCards(projects),
     githubHeading: sectionHeading("GITHUB STATUS"),

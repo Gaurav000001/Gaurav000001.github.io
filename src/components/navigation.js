@@ -5,21 +5,14 @@ export function renderNavLinks(items) {
     .map((item) => {
       const id = item.navId ? ` id="${item.navId}"` : "";
       const current = item.active ? ' aria-current="page"' : "";
+      const tab = item.tab ? ` data-about-tab="${item.tab}"` : "";
+      const icon = item.icon
+        ? `<i class="${escapeHtml(item.icon)} nav-link__icon" aria-hidden="true"></i>`
+        : "";
 
-      return `<li class="nav-item"><a class="${item.navClassName}" href="${item.href}"${id}${current}>${escapeHtml(
+      return `<li class="nav-item"><a class="${item.navClassName}" href="${item.href}"${id}${tab}${current}>${icon}<span class="nav-link__label">${escapeHtml(
         item.navLabel,
-      )}</a></li>`;
+      )}</span></a></li>`;
     })
-    .join("\n");
-}
-
-export function renderFooterLinks(items) {
-  return items
-    .map(
-      (item) =>
-        `<li class="menu__item"><a class="menu__link" href="${item.href}">${escapeHtml(
-          item.footerLabel,
-        )}</a></li>`,
-    )
     .join("\n");
 }

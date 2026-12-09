@@ -8,9 +8,13 @@ export function renderHeroSocials(socials) {
         ? ' target="_blank" rel="noopener noreferrer"'
         : "";
 
+      const glyph = social.svgPath
+        ? `<svg class="social-icon__glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${social.svgPath}" fill="currentColor"></path></svg>`
+        : `<i class="${social.icon} fa-lg" aria-hidden="true"></i>`;
+
       return `<a href="${social.href}" class="social-icon"${external} aria-label="${escapeHtml(
         social.label,
-      )}"> <i class="${social.icon} fa-lg" aria-hidden="true"></i> </a>`;
+      )}"> ${glyph} </a>`;
     })
     .join("\n");
 }

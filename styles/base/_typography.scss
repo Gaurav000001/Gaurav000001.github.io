@@ -1,26 +1,193 @@
 @use "../abstracts/variables" as *;
 
+// ---------------------------------------------------------------------------
+// Base layer: daylight garden canvas, editorial typography, shared utilities,
+// focus styles and accessibility fallbacks.
+// ---------------------------------------------------------------------------
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+  background-color: var(--canvas-solid);
+  color-scheme: light;
+}
+
+// Fixed garden photograph: moss, stones and a bamboo fountain. It stays crisp
+// so the garden is clearly visible; the glass panels supply the softening.
+html::before {
+  content: "";
+  position: fixed;
+  inset: -28px;
+  z-index: -3;
+  pointer-events: none;
+  background: url("../img/garden-bg.webp") center / cover no-repeat;
+  filter: saturate(103%) brightness(1.01);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
-  box-sizing: border-box;
-  background-color: $color-page-bg;
-  font-family: $font-primary;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-// Small text utilities used by the hero and about copy. Keeping these as
-// classes (instead of inline styles) means a redesign can restyle them once.
+// Daylight wash over the garden: warm light from the top-left, a soft green
+// vignette at the edges. It keeps the glass panels readable without flattening
+// the photograph into a plain gradient.
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 38% at 6% 2%, rgba(255, 252, 240, 0.42), transparent 72%),
+    radial-gradient(ellipse 42% 32% at 92% 8%, rgba(255, 255, 248, 0.22), transparent 72%),
+    radial-gradient(ellipse 60% 46% at 50% 108%, rgba(30, 44, 24, 0.2), transparent 76%),
+    linear-gradient(180deg, rgba(244, 246, 236, 0.1) 0%, rgba(230, 236, 219, 0.05) 42%, rgba(34, 46, 28, 0.1) 100%);
+}
+
+// Very light film grain keeps large flat areas from looking synthetic.
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(108, 121, 89, 0.26);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+// Visible keyboard focus for every interactive control.
+a,
+button,
+input,
+textarea,
+select,
+[tabindex] {
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+// Small text utilities used by the hero and about copy.
 .text-accent {
-  color: $color-primary;
+  color: var(--accent-soft);
 }
 
 .text-strong {
   font-weight: 600;
-  color: $color-text-strong;
+  color: var(--text-primary);
 }
 
-.sec-heading__decor {
-  color: $color-heading;
-  text-decoration: line-through;
+// ---------------------------------------------------------------------------
+// Section label: small tracked uppercase, left aligned like an editorial kicker.
+// ---------------------------------------------------------------------------
+
+.sec-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 1.6rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sec-heading__line {
+  display: none;
+}
+
+.sec-heading__text {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+// Sticky navigation should not cover anchored headings.
+#about-section,
+#projects-list,
+#contact-section,
+#github-div {
+  scroll-margin-top: 112px;
+}
+
+// ---------------------------------------------------------------------------
+// Motion preferences
+// ---------------------------------------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .project-card:hover,
+  .socials-div a:hover,
+  .skils-div i:hover,
+  #myBtn:hover {
+    transform: none;
+  }
 }

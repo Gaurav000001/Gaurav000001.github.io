@@ -1,75 +1,355 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
+// Floating frosted navigation bar. The outer element stays sticky; the inner
+// Bootstrap navbar is the glass surface.
 #navbar {
-  padding: 0 50px 0 50px;
-  width: calc(100% - 0px);
-  background-color: $color-navbar-bg;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+  // A fixed outer height keeps the page from shifting when the bar compacts.
+  height: 84px;
+  padding: 14px 20px 6px;
+  background: transparent;
+  transition: padding-top 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  .navbar {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 9px 20px;
+    min-height: 64px;
+    border-radius: var(--radius-nav);
+    transition: max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
   #saurav-logo-div {
     display: flex;
     align-items: center;
-    flex-direction: row;
-
-    #saurav-logo-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-    }
+    gap: 0;
+    margin: 0;
+    padding: 0;
 
     #saurav-logo {
-      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 1.42rem;
       font-weight: 600;
+      letter-spacing: 0.035em;
+      line-height: 1;
+      text-transform: uppercase;
       text-decoration: none;
-      color: $color-primary;
+      white-space: nowrap;
+      transition: font-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        gap 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      #saurav-logo-img {
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+        image-rendering: -webkit-optimize-contrast;
+        box-shadow: 0 2px 9px rgba(45, 57, 40, 0.2);
+        transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform var(--transition-fast);
+      }
+
+      &:hover #saurav-logo-img {
+        transform: scale(1.06) rotate(-2deg);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 4px;
+        border-radius: 999px;
+      }
     }
   }
 
+  .navbar-nav {
+    gap: 0.25rem;
+  }
+
+  .nav-link__icon {
+    display: none;
+  }
+
   .nav-link {
-    transition: $transition-base;
-    color: $color-heading-muted;
-    font-family: $font-primary;
+    position: relative;
+    margin: 0 0.9rem;
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    transition: color var(--transition-fast),
+      margin 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      font-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      letter-spacing 320ms cubic-bezier(0.22, 1, 0.36, 1);
 
-    &:after {
-      bottom: 0;
+    &::after {
       content: "";
-      display: block;
-      height: 2px;
-      left: 50%;
-      position: relative;
-      background: $color-primary;
-      transition: width 0.3s ease 0s, left 0.3s ease 0s;
-      width: 0;
-    }
-
-    &:hover:after {
-      width: 100%;
+      position: absolute;
       left: 0;
+      bottom: 0.1rem;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width var(--transition-fast);
     }
 
-    &:hover {
-      color: $color-primary;
+    &:hover,
+    &:focus-visible,
+    &.active,
+    &[aria-current="page"] {
+      color: var(--text-primary);
+    }
+
+    &:hover::after,
+    &:focus-visible::after,
+    &.active::after,
+    &[aria-current="page"]::after {
+      width: 100%;
     }
   }
 
   .resume-button {
-    @include button-base;
-    width: 120px;
+    @include pill-button;
+    min-width: 104px;
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast), box-shadow var(--transition-fast),
+      min-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      font-size 320ms cubic-bezier(0.22, 1, 0.36, 1);
 
     &:hover {
-      transform: scale(1.05);
+      background-color: rgba(255, 255, 255, 0.66);
+      transform: translateY(-1px);
+    }
+
+    i {
+      font-size: 1rem;
+    }
+  }
+
+  .navbar-toggler {
+    padding: 0.5rem 0.6rem;
+    border: 1px solid rgba(43, 50, 42, 0.14);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.34);
+    box-shadow: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+  }
+
+  .navbar-toggler-icon {
+    position: relative;
+    filter: none;
+    opacity: 0.72;
+    transition: opacity var(--transition-fast);
+  }
+
+  .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background-image: none;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: #33402c;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
+
+  // Slim state applied by scripts/modules/navbar.js while scrolling down.
+  &.is-compact {
+    padding-top: 8px;
+
+    .navbar {
+      max-width: min(900px, calc(100% - 24px));
+      padding: 4px 16px;
+      min-height: 50px;
+    }
+
+    #saurav-logo-div #saurav-logo {
+      font-size: 1.26rem;
+
+      #saurav-logo-img {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .navbar-nav {
+      gap: 0;
+    }
+
+    .nav-link {
+      margin: 0 0.5rem;
+      padding: 0.34rem 0;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+    }
+
+    .resume-button {
+      min-width: 92px;
+      min-height: 34px;
+      padding-block: 0.3rem;
+      font-size: 0.8rem;
+    }
+
+    .navbar-toggler {
+      padding: 0.42rem 0.52rem;
     }
   }
 }
 
-@include respond($breakpoint-tablet) {
+@include respond($breakpoint-nav) {
   #navbar {
-    padding: 10px 20px 0 20px;
+    height: 82px;
+    padding: 10px 16px 4px;
+
+    .navbar {
+      padding: 9px 14px;
+      min-height: 58px;
+    }
+
+    // Mobile menu: a compact glass card instead of a plain stacked list.
+    .navbar-collapse {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 18px;
+      background-image: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.3) 100%
+      );
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 14px 30px rgba(45, 57, 40, 0.14);
+      -webkit-backdrop-filter: blur(18px) saturate(1.1);
+      backdrop-filter: blur(18px) saturate(1.1);
+    }
+
+    .navbar-nav {
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0;
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      transition: background-color var(--transition-fast),
+        color var(--transition-fast), box-shadow var(--transition-fast);
+
+      &::after,
+      &[aria-current="page"]::after {
+        display: none;
+      }
+
+      .nav-link__icon {
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        color: #4c5b43;
+        font-size: 0.82rem;
+        letter-spacing: 0;
+        border-radius: 9px;
+        background-color: rgba(255, 255, 255, 0.56);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        transition: background-color var(--transition-fast),
+          color var(--transition-fast);
+      }
+
+      .nav-link__label {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: var(--text-primary);
+        background-color: rgba(255, 255, 255, 0.55);
+      }
+
+      &.active,
+      &[aria-current="page"] {
+        color: var(--text-primary);
+        background-color: rgba(76, 91, 67, 0.12);
+        box-shadow: inset 3px 0 0 var(--accent-ink);
+
+        .nav-link__icon {
+          color: var(--accent-ink);
+          background-color: rgba(255, 255, 255, 0.82);
+        }
+      }
+    }
+
+    .resume-button {
+      width: 100%;
+      margin-top: 10px;
+      margin-left: 0;
+    }
   }
 }
 
-@include respond($breakpoint-mobile) {
-  #navbar {
-    padding: 0 10px;
+@media (prefers-reduced-motion: reduce) {
+  #navbar,
+  #navbar .navbar,
+  #navbar #saurav-logo,
+  #navbar #saurav-logo-img,
+  #navbar .nav-link,
+  #navbar .resume-button {
+    transition: none;
   }
 }

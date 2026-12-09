@@ -2,135 +2,554 @@
 @use "../abstracts/mixins" as *;
 
 .about-div {
-  padding: 0px 50px 80px 50px;
+  @include section-shell;
+  margin-top: clamp(56px, 8vw, 104px);
+  padding: 0;
 
   .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius-hero);
+    max-width: none;
+  }
+
+  .details-div {
+    min-width: 0;
+    max-width: none;
+
+    .sec-heading {
+      margin-bottom: 1.1rem;
+    }
+  }
+
+  .desc {
+    color: var(--text-secondary);
+    font-size: 0.975rem;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+  }
+
+  .tab-titles {
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.75rem 0 1.15rem;
+  }
 
-    .image-div {
-      flex-basis: 33%;
-      margin: auto 0;
-      border-radius: $radius-xl;
-      max-height: fit-content;
-      @include card-shadow;
+  .tab-links {
+    appearance: none;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background-color: rgba(255, 255, 255, 0.34);
+    border: 1px solid transparent;
+    border-radius: var(--radius-chip);
+    cursor: pointer;
+    transition: color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
 
-      img {
-        width: 100%;
-        max-height: fit-content;
-        border-radius: $radius-xl;
+    &:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.52);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    &.active-link {
+      color: #f7f8f2;
+      background-color: var(--accent-ink);
+      border-color: transparent;
+    }
+  }
+
+  .tab-contents {
+    display: none;
+    margin-top: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    > ul > li {
+      padding: 0.9rem 0;
+      border-top: var(--lg-border-inner);
+
+      &:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
       }
     }
 
-    .details-div {
-      flex-basis: 60%;
+    ul ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.1rem;
+      list-style: disc;
 
-      .sec-heading {
-        @include section-heading(35px);
+      li {
+        margin-bottom: 0.35rem;
+        padding-left: 0.1rem;
+      }
+    }
+
+    br {
+      line-height: 1.6;
+    }
+  }
+
+  .active-tab {
+    display: block;
+    animation: about-fade 240ms ease-out both;
+  }
+
+  /* Experience: LinkedIn-style company blocks with stacked roles. */
+  .experience-timeline {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .experience-company + .experience-company {
+    padding-top: 1.6rem;
+    border-top: var(--lg-border-inner);
+  }
+
+  .experience-company__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .experience-company__badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    margin: 0.1rem 0 0;
+    padding: 0 9px;
+    overflow: hidden;
+    color: var(--accent-ink);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    background-color: rgba(255, 255, 255, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 11px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 3px 10px rgba(45, 57, 40, 0.08);
+
+    img {
+      display: block;
+      width: auto;
+      max-width: 84px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    &--link {
+      text-decoration: none;
+      transition: transform var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+
+      &:hover {
+        transform: translateY(-1px);
+        background-color: rgba(255, 255, 255, 0.7);
+        border-color: rgba(255, 255, 255, 0.98);
       }
 
-      .tab-titles {
-        display: flex;
-        flex-direction: row;
-        margin: 20px 0 40px;
+      &:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+    }
+  }
 
-        .tab-links {
-          margin-right: 50px;
-          font-size: 18px;
-          font-weight: 500;
-          cursor: pointer;
-          position: relative;
+  .experience-company__name {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
 
-          &:after {
-            content: "";
-            width: 0;
-            height: 3px;
-            background-color: $color-primary;
-            position: absolute;
-            left: 0;
-            bottom: -8px;
-            transition: $transition-base;
-          }
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition-fast);
 
-        .active-link::after {
-          width: 100%;
-        }
+      &:hover {
+        border-bottom-color: rgba(43, 50, 42, 0.35);
       }
 
-      .tab-contents {
-        display: none;
-        margin-top: -20px;
+      &:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+    }
+  }
 
-        ul {
-          li {
-            list-style: circle;
-          }
+  .experience-company__meta,
+  .experience-company__location {
+    margin: 0.12rem 0 0;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
 
-          span {
-            color: $color-primary;
-          }
-        }
+  .experience-company__location i {
+    margin-right: 0.42rem;
+    color: var(--accent-soft);
+    font-size: 0.72rem;
+  }
+
+  .experience-roles {
+    position: relative;
+    margin: 0.95rem 0 0;
+    padding: 0 0 0 1.6rem;
+    list-style: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.5rem;
+      bottom: 0.35rem;
+      left: 0.45rem;
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        rgba(43, 50, 42, 0.22),
+        rgba(43, 50, 42, 0.06)
+      );
+    }
+  }
+
+  .experience-role {
+    position: relative;
+
+    & + .experience-role {
+      margin-top: 2rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.42rem;
+      left: -1.3375rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+    }
+  }
+
+  .experience-role__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+
+  .experience-role__meta {
+    margin: 0.1rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .experience-role__bullets {
+    margin: 0.55rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin: 0 0 0.4rem;
+      padding-left: 0.95rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.62em;
+        left: 0.1rem;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(43, 50, 42, 0.32);
       }
 
-      .active-tab {
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* Skills: category cards with chips, filling the available width. */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .skill-card {
+    padding: 1rem 1.05rem 1.1rem;
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    transition: transform var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+      background-color: rgba(255, 255, 255, 0.44);
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+  }
+
+  .skill-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    color: var(--accent-strong);
+    font-size: 0.78rem;
+    background-color: rgba(108, 121, 89, 0.14);
+    border-radius: 9px;
+  }
+
+  .skill-card__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .skill-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0.3rem 0.65rem 0.3rem 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(43, 50, 42, 0.08);
+      border-radius: var(--radius-chip);
+
+      img {
         display: block;
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
       }
+
+      i {
+        flex: 0 0 auto;
+        width: 16px;
+        color: var(--accent-soft);
+        font-size: 0.74rem;
+        text-align: center;
+      }
+    }
+  }
+
+  /* Education: compact cards with period, qualification and institution. */
+  .education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .education-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1.15rem 1.2rem;
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    transition: transform var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+      background-color: rgba(255, 255, 255, 0.44);
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+  }
+
+  .education-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    margin: 0.1rem 0 0;
+    color: var(--accent-ink);
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 11px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 3px 10px rgba(45, 57, 40, 0.08);
+  }
+
+  .education-card__body {
+    min-width: 0;
+  }
+
+  .education-card__period {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 0.5rem;
+    padding: 0.22rem 0.6rem;
+    color: var(--accent-ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    background-color: rgba(108, 121, 89, 0.16);
+    border-radius: var(--radius-chip);
+  }
+
+  .education-card__title {
+    margin: 0 0 0.25rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .education-card__institution {
+    margin: 0 0 0.15rem;
+    color: var(--accent-strong);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .education-card__detail {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+}
+
+@keyframes about-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Wide screens: company identity on the left, roles and bullets on the right. */
+@media only screen and (min-width: $breakpoint-wide) {
+  .about-div {
+    .experience-company {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(24px, 3vw, 48px);
+    }
+
+    .experience-company__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .experience-roles {
+      margin-top: 0;
     }
   }
 }
 
 @include respond($breakpoint-tablet) {
   .about-div {
-    padding: 20px 40px;
-
     .container {
-      .image-div {
-        display: none;
-      }
-
-      .details-div {
-        flex-basis: 100%;
-      }
+      padding: clamp(22px, 4vw, 32px);
     }
   }
 }
 
 @include respond($breakpoint-mobile) {
   .about-div {
-    padding: 0px 20px;
+    width: min(calc(100% - 24px), var(--container-max));
 
     .container {
-      .image-div {
-        display: none;
-      }
+      border-radius: 22px;
+    }
 
-      .details-div {
-        flex-basis: 100%;
-        width: calc(100% - 20px);
-
-        .sec-heading {
-          font-size: 20px;
-        }
-
-        .desc {
-          width: calc(100% - 20px);
-        }
-
-        .tab-titles {
-          display: flex;
-          font-size: 16px;
-
-          .tab-links {
-            font-size: 16px;
-          }
-        }
-
-        .tab-contents {
-          font-size: 16px;
-        }
-      }
+    .tab-links {
+      font-size: 0.6875rem;
+      padding: 0.45rem 0.75rem;
     }
   }
 }

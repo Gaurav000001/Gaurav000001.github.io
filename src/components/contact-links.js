@@ -1,23 +1,17 @@
 import { escapeHtml } from "../lib/html.js";
 
-function renderPhoneLink(link) {
-  return `<div class="link phone-div">
-  <div id="phone-icon"><a href="${link.href}" target="_blank"><i class="fa-solid fa-phone fa-lg"></i></a></div>
-  <a href="${link.href}" target="_blank" id="phone-no">${escapeHtml(link.label)}</a>
-</div>`;
-}
+function renderLink(link) {
+  const ariaLabel =
+    link.kind === "phone" ? ` aria-label="Call ${escapeHtml(link.label)}"` : "";
+  const tone = link.tone ? ` link__icon--${link.tone}` : "";
 
-function renderImageLink(link) {
-  return `<div class="link">
-  <a href="${link.href}" target="_blank"><img src="${link.icon}" alt="${escapeHtml(
-    link.iconAlt,
-  )}"></a>
-  <a href="${link.href}" target="_blank">${escapeHtml(link.label)}</a>
-</div>`;
+  return `<a class="link" href="${link.href}" target="_blank" rel="noopener noreferrer"${ariaLabel}>
+  <span class="link__icon${tone}" aria-hidden="true"><i class="${link.icon}"></i></span>
+  <span class="link__label">${escapeHtml(link.label)}</span>
+  <span class="link__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+</a>`;
 }
 
 export function renderContactLinks(links) {
-  return links
-    .map((link) => (link.kind === "phone" ? renderPhoneLink(link) : renderImageLink(link)))
-    .join("\n");
+  return links.map(renderLink).join("\n");
 }

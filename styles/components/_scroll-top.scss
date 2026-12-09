@@ -1,24 +1,41 @@
 @use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
 
 #myBtn {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  border: none;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #f7f8f2;
+  font-size: 1rem;
+  background-color: var(--accent-ink);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background-color: $color-primary;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  box-shadow: var(--lg-specular-inset), var(--lg-shadow-surface);
   cursor: pointer;
-  font-size: 20px;
-  z-index: 10;
-  transition: $transition-base;
+  transition: transform var(--transition-fast),
+    background-color var(--transition-fast);
+
+  &.is-visible {
+    display: grid;
+  }
 
   &:hover {
-    transform: scale(1.1);
+    transform: translateY(-2px);
+    background-color: #2f3927;
+  }
+}
+
+@include respond($breakpoint-mobile) {
+  #myBtn {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
   }
 }
