@@ -1,0 +1,39 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// ---------------------------------------------------------------------------
+// Shared frosted surface.
+//
+// Markup opts in with class="glass". Components override only the parts they
+// need (padding, radius, tint), so the glass recipe lives in one place.
+// ---------------------------------------------------------------------------
+
+.glass {
+  @include glass;
+}
+
+// Browsers without backdrop-filter get an opaque paper surface so contrast is
+// never dependent on the page behind the panel.
+@supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .glass {
+    background-color: var(--surface-solid);
+    background-image: none;
+  }
+}
+
+// Users who ask for less transparency get the same solid surfaces.
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(244, 246, 239, 0.97);
+    background-image: none;
+  }
+
+  body::after,
+  html::before {
+    display: none;
+  }
+}

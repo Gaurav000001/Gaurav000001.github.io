@@ -1,4 +1,16 @@
 <div class="projects-list" id="projects-list">
   {{projectsHeading}}
+  <div class="projects-rail">
+    <div class="projects-track" id="projects-track" role="region" aria-label="Project gallery" tabindex="0">
 {{projectCards}}
+    </div>
+    <div class="projects-arrows">
+      <button class="projects-arrow" type="button" data-projects-dir="-1" aria-label="Scroll projects left" aria-controls="projects-track">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </button>
+      <button class="projects-arrow" type="button" data-projects-dir="1" aria-label="Scroll projects right" aria-controls="projects-track">
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
 </div>

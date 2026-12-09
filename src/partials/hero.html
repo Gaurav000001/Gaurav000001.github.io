@@ -1,29 +1,32 @@
 <div class="hero-banner">
-  <div class="content">
+  <div class="content glass">
     <div class="text-content">
       <p class="welcome-text">WELCOME TO MY WORLD</p>
-      <h2 class="title">Hi,I'm <span class="text-accent">{{fullName}}</span></h2>
+      <h1 class="title">
+        Hey there!
+        <span class="title__line">I'm <span class="text-accent">{{fullName}}</span></span>
+      </h1>
       <p class="sub-title">a <span class="text-accent" id="dynamic-text"> </span></p>
       <p class="desc">
-        Self-motivated and goal-driven <span class="text-strong">Java Backend developer</span>, containing the hands-on experience of more than <span class="text-strong">1200</span> hours. Looking forward to joining a <span class="text-strong">Growth-Oriented</span> organization with opportunities to work on significant projects.
+        <span class="text-strong">{{experienceYears}}</span> years building production-ready applications, scalable backend systems and intuitive web experiences.
       </p>
 
       <div class="links-div">
         <div class="socials-div">
-          <h5>FIND WITH ME</h5>
+          <p class="links-div__label">FIND WITH ME</p>
           <div>
 {{heroSocials}}
           </div>
         </div>
 
         <div class="skils-div">
-          <h5>BEST SKILL ON</h5>
+          <p class="links-div__label">BEST SKILL ON</p>
           <div>
 {{bestSkillIcons}}
           </div>
         </div>
       </div>
     </div>
-    <img src="./img/1-Photoroom.webp" class="banner-img" alt="Illustration of Gaurav Ganguly">
+    <img src="./img/hero-avatar-cutout.webp" class="banner-img" alt="Illustrated portrait of Gaurav Ganguly">
   </div>
 </div>

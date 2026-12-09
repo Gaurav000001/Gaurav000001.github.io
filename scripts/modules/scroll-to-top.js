@@ -6,7 +6,7 @@ export function initScrollToTop() {
   function updateVisibility() {
     const scrolled =
       document.body.scrollTop > 20 || document.documentElement.scrollTop > 20;
-    button.style.display = scrolled ? "block" : "none";
+    button.classList.toggle("is-visible", scrolled);
   }
 
   window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -15,4 +15,6 @@ export function initScrollToTop() {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
   });
+
+  updateVisibility();
 }

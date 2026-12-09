@@ -14,33 +14,92 @@
   }
 }
 
-@mixin card-shadow {
-  box-shadow: $shadow-card;
+/// Frosted glass surface with specular rim and depth shadow.
+/// Keep blur on containers, not on every small element.
+@mixin glass(
+  $blur: var(--lg-blur-card),
+  $bg: var(--lg-card-bg),
+  $border: var(--lg-border-main)
+) {
+  background-color: $bg;
+  background-image: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.05) 48%,
+      rgba(255, 255, 255, 0.16) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 1px at 50% 0%,
+      rgba(255, 255, 255, 0.95),
+      transparent 82%
+    );
+  -webkit-backdrop-filter: $blur;
+  backdrop-filter: $blur;
+  border: $border;
+  box-shadow: var(--lg-specular-inset), var(--lg-shadow-surface);
 }
 
-/// Shared look for the primary call-to-action buttons.
-@mixin button-base {
-  outline: 0;
-  border: 0;
-  padding: 5px 20px;
-  cursor: pointer;
-  font-size: 16px;
+/// Translucent inset chip that sits *inside* a glass container.
+/// No nested backdrop-filter: the parent already blurs the page.
+@mixin inner-chip($bg: rgba(255, 255, 255, 0.3)) {
+  background-color: $bg;
+  border: var(--lg-border-inner);
+}
+
+/// Editorial section label with faded hairline rules.
+@mixin section-heading($margin-bottom: 2rem) {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 $margin-bottom;
+  color: var(--text-secondary);
+  font-family: $font-body;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: $color-surface;
-  background-color: $color-primary;
-  border-radius: $radius-sm;
-  transition: $transition-base;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
 
-/// Centred section title. Optional bottom margin keeps section spacing local.
-@mixin section-heading($font-size: 35px, $margin-bottom: null) {
-  text-align: center;
-  font-size: $font-size;
-  font-weight: 700;
+/// Shared interactive pill (used by buttons that are rendered as links).
+@mixin pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-chip);
+  font-family: $font-body;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast),
+    background-color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
 
-  @if $margin-bottom != null {
-    margin-bottom: $margin-bottom;
-  }
+/// Rounded media frame used by carousels, charts and portraits.
+@mixin media-frame($radius: var(--radius-media)) {
+  border-radius: $radius;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.42);
+}
 
-  color: $color-heading;
+/// Consistent porcelain plate behind brand artwork on glass.
+@mixin light-plate {
+  background: var(--chip-light-strong);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 #ffffff,
+    0 5px 16px rgba(45, 57, 40, 0.12);
+}
+
+/// Centred page-width wrapper used by every section.
+@mixin section-shell {
+  width: min(calc(100% - 40px), var(--container-max));
+  margin-inline: auto;
 }

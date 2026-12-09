@@ -1,48 +1,33 @@
 // ---------------------------------------------------------------------------
-// Design tokens
+// SCSS-only tokens: breakpoints, font stacks and a few compile-time colours.
 //
-// Change brand colours, typography, spacing and breakpoints here first. Most
-// visual refreshes should not require touching component partials.
+// Runtime colours, glass surfaces, radii and transitions live in
+// styles/abstracts/_tokens.scss as CSS custom properties so they can be
+// changed without recompiling. Keep media-query breakpoints here because
+// Sass needs them at compile time.
 // ---------------------------------------------------------------------------
 
-// Brand
-$color-primary: #ff014f;
-$color-heading: #4a0651;
-$color-heading-muted: #4a0651d4;
-$color-text-strong: #173b6c;
-$color-project-accent: #f71458db;
-
-// Surfaces
-$color-page-bg: #ecf0f3;
-$color-navbar-bg: #dfe9f0;
-$color-footer-bg: #dbe8f2;
-$color-card-bg: #f0f3f5;
-$color-surface: #fff;
-$color-contact-dark: #1f2e43;
-$color-contact-panel: #ffffff8f;
-
-// Typography
-$font-primary: "Rubik", monospace;
-$font-contact-heading: "Arimo", sans-serif;
-$font-contact-body: "Poppins", sans-serif;
+// Typography stacks (also exposed as --font-* custom properties)
+$font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+$font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system,
+  "Segoe UI", sans-serif;
 
 // Breakpoints
 $breakpoint-wide: 1024px;
+$breakpoint-nav: 991.98px;
 $breakpoint-tablet: 768px;
-$breakpoint-mobile: 480px;
 $breakpoint-contact: 800px;
+$breakpoint-mobile: 480px;
 $breakpoint-contact-sm: 400px;
 
-// Shape
-$radius-xs: 4px;
-$radius-sm: 5px;
-$radius-md: 8px;
-$radius-lg: 10px;
-$radius-xl: 20px;
+// Compile-time fallbacks (used in solid-surface fallbacks)
+$color-canvas: #e2e7da;
+$color-surface-solid: #f3f5ee;
+$color-ink: #2b322a;
+$color-ink-muted: rgba(43, 50, 42, 0.58);
+$color-on-light: #2b322a;
+$color-accent-soft: #6c7959;
+$color-accent-strong: #55634a;
 
-// Effects
-$shadow-card: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
-  rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
-$shadow-card-hover: 0 14px 28px rgba(0, 0, 0, 0.25),
-  0 10px 10px rgba(0, 0, 0, 0.22);
-$transition-base: all ease 0.3s;
+// Shared transition shorthand for non-CSS-variable contexts
+$transition-base: 180ms cubic-bezier(0.22, 1, 0.36, 1);

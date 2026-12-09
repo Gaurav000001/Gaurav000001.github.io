@@ -65,7 +65,7 @@ function renderTechStack(techStack) {
 
 /** One reusable project card. */
 export function renderProjectCard(project) {
-  return `<div class="project-card">
+  return `<div class="project-card glass">
 ${renderCarousel(project)}
   <div class="card-details">
     <h2 class="title">${escapeHtml(project.title)}</h2>
@@ -87,8 +87,8 @@ ${renderTechStack(project.techStack)}
       </div>
     </div>
     <div class="link-buttons">
-      <a href="${escapeHtml(project.links.view)}" target="_blank"><button class="view-project-btn">View Project</button></a>
-      <a href="${escapeHtml(project.links.github)}" target="_blank"><button class="gitHub-btn"><i class="fa-brands fa-github fa-lg"></i>  GitHub</button></a>
+      <a class="view-project-btn" href="${escapeHtml(project.links.view)}" target="_blank" rel="noopener noreferrer">View Project</a>
+      <a class="gitHub-btn" href="${escapeHtml(project.links.github)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i> GitHub</a>
     </div>
   </div>
 </div>`;

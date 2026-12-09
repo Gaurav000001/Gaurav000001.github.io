@@ -1,26 +1,26 @@
 <section id="contact-section">
   <div class="contact-box">
-    <div class="contact-links">
+    <div class="contact-links glass">
       <h2>CONTACT</h2>
       <div class="links">
 {{contactLinks}}
       </div>
     </div>
-    <div class="contact-form-wrapper">
+    <div class="contact-form-wrapper glass">
       <form>
         <div class="form-item">
-          <input type="text" name="sender" required>
-          <label>Name:</label>
+          <input type="text" id="contact-name" name="sender" autocomplete="name" required>
+          <label for="contact-name">Name:</label>
         </div>
         <div class="form-item">
-          <input type="text" name="email" required>
-          <label>Email:</label>
+          <input type="text" id="contact-email" name="email" autocomplete="email" required>
+          <label for="contact-email">Email:</label>
         </div>
         <div class="form-item">
-          <textarea class="" name="message" required></textarea>
-          <label>Message:</label>
+          <textarea id="contact-message" class="" name="message" required></textarea>
+          <label for="contact-message">Message:</label>
         </div>
-        <button class="submit-btn">Send</button>
+        <button type="submit" class="submit-btn">Send</button>
       </form>
     </div>
   </div>

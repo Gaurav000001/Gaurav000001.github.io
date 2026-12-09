@@ -1,214 +1,327 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
+#contact-section {
+  @include section-shell;
+  margin-top: clamp(56px, 8vw, 104px);
+}
+
 .contact-box {
-  width: clamp(100px, 90%, 1000px);
-  margin: 0px auto;
-  display: flex;
-  flex-wrap: wrap;
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px;
 
   .contact-links,
   .contact-form-wrapper {
-    width: 50%;
-    padding: 8% 5% 10% 5%;
+    width: auto;
+    min-width: 0;
+    padding: clamp(24px, 3.4vw, 44px);
+    border-radius: var(--radius-card);
   }
 
   .contact-links {
-    background-color: $color-contact-dark;
-    background: radial-gradient(circle at 55% 92%, #426691 0 12%, transparent 12.2%),
-      radial-gradient(circle at 94% 72%, #426691 0 10%, transparent 10.2%),
-      radial-gradient(circle at 20% max(78%, 350px), #263a53 0 7%, transparent 7.2%),
-      radial-gradient(circle at 0% 0%, #263a53 0 40%, transparent 40.2%),
-      $color-contact-dark;
-    border-radius: 10px 0 0 10px;
-  }
-
-  .contact-form-wrapper {
-    background-color: $color-contact-panel;
-    border-radius: 0 10px 10px 0;
-  }
-
-  @include respond($breakpoint-contact) {
-    .contact-links,
-    .contact-form-wrapper {
-      width: 100%;
-    }
-
-    .contact-links {
-      border-radius: 10px 10px 0 0;
-    }
-
-    .contact-form-wrapper {
-      border-radius: 0 0 10px 10px;
-    }
+    background-image: radial-gradient(
+        ellipse 65% 1px at 50% 0%,
+        rgba(255, 255, 255, 0.95),
+        transparent 82%
+      ),
+      radial-gradient(
+        circle at 18% 12%,
+        rgba(255, 252, 240, 0.6) 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        155deg,
+        rgba(233, 239, 223, 0.6) 0%,
+        rgba(205, 217, 193, 0.55) 100%
+      );
   }
 
   h2 {
-    font-family: $font-contact-heading;
-    color: $color-surface;
-    font-size: clamp(30px, 6vw, 60px);
-    letter-spacing: 2px;
-    text-align: center;
-    transform: scale(0.95, 1);
+    margin: 0 0 1.25rem;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    text-align: left;
+    transform: none;
   }
 
   .links {
-    color: white;
     display: flex;
     flex-direction: column;
-    padding-top: 20px;
+    gap: 0.55rem;
+    padding-top: 0;
+    color: var(--text-primary);
   }
 
   .link {
-    margin: 10px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0.72rem 0.8rem;
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    text-decoration: none;
+    border-radius: 14px;
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(255, 255, 255, 0.34) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 3px 10px rgba(45, 57, 40, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
     cursor: pointer;
+    transition: transform var(--transition-fast),
+      background-color var(--transition-fast), border-color var(--transition-fast),
+      box-shadow var(--transition-fast), color var(--transition-fast);
 
-    a {
-      color: white;
-      text-decoration: none;
-      margin-left: 15px;
-      font-size: 18px;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(180deg, #8aa273 0%, #4c5b43 100%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
     }
+
+    &:hover {
+      color: var(--text-primary);
+      background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.5) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 22px rgba(45, 57, 40, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+
+      &::before {
+        opacity: 1;
+      }
+
+      .link__icon {
+        transform: scale(1.05);
+      }
+
+      .link__arrow {
+        color: var(--accent-ink);
+        transform: translateX(2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .link__icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: #4c5b43;
+    font-size: 0.95rem;
+    border-radius: 11px;
+    transition: transform var(--transition-fast);
+    @include light_plate;
+
+    i {
+      position: static;
+      transform: none;
+    }
+  }
+
+  .link__icon--linkedin {
+    color: #0a66c2;
+  }
+
+  .link__icon--github {
+    color: #24292f;
+  }
+
+  .link__icon--phone {
+    color: #4c5b43;
+  }
+
+  .link__icon--email {
+    color: #c0503f;
+  }
+
+  .link__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .link__arrow {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    transition: color var(--transition-fast), transform var(--transition-fast);
   }
 
   .phone-div {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
     justify-content: flex-start;
-    margin-left: 25px;
-
-    #phone-icon {
-      width: 45px;
-      height: 45px;
-      border-radius: $radius-md;
-      background-color: #e1ecff;
-      display: inline-block;
-
-      > a {
-        color: #7faafd;
-        margin-left: 0;
-
-        i {
-          font-size: 22px;
-          position: relative;
-          left: 50%;
-          top: 30%;
-          transform: translate(-50%);
-        }
-      }
-    }
-  }
-
-  img {
-    width: 45px;
-    height: 45px;
-    filter: hue-rotate(220deg) drop-shadow(2px 4px 4px #0006);
-    transition: 0.2s;
-    user-select: none;
-  }
-
-  img:hover {
-    transform: scale(1.1, 1.1);
-  }
-
-  img:active {
-    transform: scale(1.1, 1.1);
-    filter: hue-rotate(220deg) drop-shadow(2px 4px 4px #222) sepia(0.3);
+    margin-left: 0;
   }
 
   .form-item {
     position: relative;
+    margin-bottom: 18px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
 
   label,
   input,
   textarea {
-    font-family: $font-contact-body;
+    font-family: var(--font-body);
   }
 
   label {
     position: absolute;
-    top: 10px;
-    left: 2%;
-    color: #999;
-    font-size: clamp(14px, 1.5vw, 18px);
+    top: 14px;
+    left: 14px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
     pointer-events: none;
     user-select: none;
+    transition: top var(--transition-fast), font-size var(--transition-fast),
+      color var(--transition-fast), letter-spacing var(--transition-fast);
   }
 
   input,
   textarea {
+    box-sizing: border-box;
     width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 20px 14px 8px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(43, 50, 42, 0.16);
+    border-radius: 12px;
     outline: 0;
-    border: 1px solid #ccc;
-    border-radius: $radius-lg;
-    margin-bottom: 20px;
-    padding: 12px;
-    font-size: clamp(15px, 1.5vw, 18px);
+    transition: background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  textarea {
+    min-height: 132px;
+    padding-top: 24px;
+    resize: vertical;
+  }
+
+  input:focus,
+  textarea:focus {
+    background-color: rgba(255, 255, 255, 0.68);
+    border-color: rgba(85, 99, 74, 0.7);
   }
 
   input:focus + label,
   input:valid + label,
   textarea:focus + label,
   textarea:valid + label {
-    font-size: clamp(13px, 1.3vw, 16px);
-    color: #777;
-    top: -20px;
-    transition: all 0.225s ease;
+    top: 6px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  // Keep autofilled fields on the light palette instead of the browser's yellow.
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+    -webkit-box-shadow: 0 0 0 1000px #f2f5ec inset;
+    caret-color: var(--text-primary);
+    transition: background-color 9999s ease-out 0s;
   }
 
   .submit-btn {
-    background-color: $color-primary;
-    filter: drop-shadow(2px 2px 3px #0003);
-    color: $color-surface;
-    font-family: $font-contact-body;
-    font-size: clamp(16px, 1.6vw, 18px);
-    display: block;
-    padding: 8px 30px;
-    margin: 2px auto;
-    border: none;
-    border-radius: $radius-xs;
-    cursor: pointer;
-    user-select: none;
-    transition: 0.2s;
-  }
+    @include pill-button;
+    align-self: flex-start;
+    min-height: 44px;
+    margin: 4px 0 0;
+    padding: 0.625rem 1.75rem;
+    color: #f7f8f2;
+    font-size: 0.875rem;
+    background-color: var(--accent-ink);
+    border: 1px solid rgba(57, 68, 47, 0.9);
+    box-shadow: 0 8px 20px rgba(45, 57, 40, 0.18);
 
-  .submit-btn:hover {
-    transform: scale(1.1, 1.1);
-  }
+    &:hover {
+      transform: translateY(-1px);
+      background-color: #2f3927;
+    }
 
-  .submit-btn:active {
-    transform: scale(1.1, 1.1);
-    filter: sepia(0.5);
+    &:active {
+      transform: translateY(0);
+    }
   }
+}
 
-  @include respond($breakpoint-contact) {
+@include respond($breakpoint-contact) {
+  .contact-box {
+    grid-template-columns: 1fr;
+
+    .contact-links,
+    .contact-form-wrapper {
+      border-radius: var(--radius-card);
+    }
+
     h2 {
-      font-size: clamp(40px, 10vw, 60px);
-    }
-
-    .link > a:nth-child(2) {
-      font-size: 16px;
+      font-size: clamp(2rem, 8vw, 3rem);
     }
   }
+}
 
-  @include respond($breakpoint-contact-sm) {
-    h2 {
-      font-size: clamp(30px, 12vw, 60px);
+@include respond($breakpoint-mobile) {
+  #contact-section {
+    width: min(calc(100% - 24px), var(--container-max));
+  }
+
+  .contact-box {
+    gap: 14px;
+
+    .contact-links,
+    .contact-form-wrapper {
+      padding: 22px 18px;
+      border-radius: 18px;
     }
 
-    .links {
-      padding-top: 30px;
-    }
-
-    img {
-      width: 38px;
-      height: 38px;
-    }
-
-    .link > a:nth-child(2) {
-      font-size: 16px;
+    .link {
+      font-size: 0.875rem;
     }
   }
 }

@@ -1,16 +1,20 @@
 // ---------------------------------------------------------------------------
 // Stylesheet entry point.
 //
-// Each component owns its own partial. Add new sections as a new file under
-// styles/components and reference it here. Keep this order stable: it defines
-// the cascade for the page.
+// 1. abstracts/_tokens.scss emits the :root custom properties.
+// 2. base/* applies the canvas, typography and shared glass surface.
+// 3. components/* owns one section each.
+//
+// Keep this order stable: it defines the cascade for the page.
 // ---------------------------------------------------------------------------
 
+@use "abstracts/tokens";
 @use "base/typography";
+@use "base/glass";
+
 @use "components/navbar";
 @use "components/hero";
 @use "components/about";
-@use "components/skills";
 @use "components/projects";
 @use "components/github";
 @use "components/contact";

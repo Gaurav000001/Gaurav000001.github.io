@@ -1,0 +1,62 @@
+// ---------------------------------------------------------------------------
+// Liquid Glass design tokens (runtime CSS custom properties).
+//
+// Daylight garden palette: warm paper canvas, sage light, milk-white glass and
+// charcoal ink. These are the public design API for the site; prefer changing
+// values here before touching component partials.
+// ---------------------------------------------------------------------------
+
+:root {
+  /* Liquid Glass surfaces */
+  --lg-nav-bg: rgba(250, 252, 245, 0.38);
+  --lg-hero-bg: rgba(252, 253, 247, 0.28);
+  --lg-card-bg: rgba(251, 252, 246, 0.26);
+  --lg-card-hover-bg: rgba(255, 255, 251, 0.44);
+  --lg-pill-bg: rgba(255, 255, 255, 0.34);
+  --lg-scrim-bg: rgba(38, 46, 36, 0.32);
+
+  /* Backdrop blur & hairline borders */
+  --lg-blur-nav: blur(26px) saturate(155%);
+  --lg-blur-hero: blur(32px) saturate(150%);
+  --lg-blur-card: blur(24px) saturate(145%);
+  --lg-border-main: 1px solid rgba(255, 255, 255, 0.74);
+  --lg-border-subtle: 1px solid rgba(255, 255, 255, 0.58);
+  --lg-border-inner: 1px solid rgba(55, 68, 49, 0.12);
+
+  /* Specular rim & depth shadows */
+  --lg-specular-inset: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+  --lg-shadow-surface: 0 24px 58px rgba(40, 54, 34, 0.18),
+    0 3px 10px rgba(40, 54, 34, 0.07);
+  --lg-shadow-elevated: 0 32px 74px rgba(40, 54, 34, 0.24),
+    0 5px 16px rgba(40, 54, 34, 0.1);
+
+  /* Typography colours */
+  --text-primary: #2b322a;
+  --text-secondary: rgba(43, 50, 42, 0.8);
+  --text-muted: rgba(43, 50, 42, 0.58);
+  --text-on-light-chip: #2b322a;
+  --focus-ring: #4c5b43;
+
+  /* Geometry & spacing */
+  --container-max: 1160px;
+  --radius-hero: 34px;
+  --radius-nav: 20px;
+  --radius-card: 22px;
+  --radius-media: 14px;
+  --radius-chip: 9999px;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Extended tokens (typography + accents layered on the spec palette) */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --accent-soft: #6c7959;
+  --accent-strong: #55634a;
+  --accent-ink: #39442f;
+  --canvas-solid: #e2e7da;
+  --surface-solid: rgba(243, 245, 238, 0.97);
+  --chip-light: rgba(255, 255, 255, 0.76);
+  --chip-light-strong: #f7f8f2;
+}
